@@ -1,0 +1,59 @@
+---
+// Layout base: <head> + navegación + pie (portado de header.php / footer.php).
+// El orden de las hojas importa: tokens (design-system) antes que componentes.
+import '../styles/design-system.css';
+import '../styles/rd-guia.css';
+import '../styles/theme.css';
+import { SITE_NAME, SITE_DESC, LOCALE, FONTS_HREF, FAVICON } from '../data/site';
+import Nav from '../components/Nav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title?: string;
+  current?: string;
+  isHome?: boolean;
+}
+const { title, current = '', isHome = false } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
+const ogType = isHome ? 'website' : 'article';
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+<!DOCTYPE html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={SITE_DESC} />
+    <link rel="icon" href={FAVICON} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={FONTS_HREF} />
+
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <!-- Open Graph / Twitter (para que se vea bien al compartir). -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title ?? SITE_NAME} />
+    <meta property="og:description" content={SITE_DESC} />
+    <meta property="og:locale" content={LOCALE} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="rd-skip-link" href="#rd-content">Saltar al contenido</a>
+
+    <Nav current={current} isHome={isHome} />
+
+    <main class="rd-main" id="rd-content" tabindex="-1">
+      <slot />
+    </main>
+
+    <SiteFooter />
+
+    <!-- Comportamiento compartido (aparición de secciones, índice interno). -->
+    <script src="/rd-guia.js" defer></script>
+  </body>
+</html>

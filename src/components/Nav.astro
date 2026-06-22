@@ -1,0 +1,66 @@
+---
+// Navegación principal (portada de header.php).
+// Muestra el menú simplificado fuera del estudio y el desplegable de las 22
+// guías cuando estás dentro de la serie. `current` es el slug de la página.
+import { guidesNav, STUDY_SLUG } from '../data/site';
+
+interface Props {
+  current?: string;
+  isHome?: boolean;
+}
+const { current = '', isHome = false } = Astro.props;
+
+const inStudy = current.startsWith(STUDY_SLUG); // índice, introducción o una guía
+const isGuide = current.includes('guia');
+const introSlug = `${STUDY_SLUG}-introduccion`;
+const isIntro = current === introSlug;
+const isAcerca = current === 'acerca';
+---
+<nav class="rd-nav" aria-label="Navegación principal">
+  <a class="rd-nav-brand" href="/">Ricardo Daglio</a>
+  <ul>
+    <li class={isHome ? 'rd-active' : ''}>
+      <a href="/" {...(isHome ? { 'aria-current': 'page' } : {})}>Estudios</a>
+    </li>
+
+    {inStudy && (
+      <>
+        <li class={isIntro ? 'rd-active' : ''}>
+          <a href={`/${introSlug}/`} {...(isIntro ? { 'aria-current': 'page' } : {})}>Introducción</a>
+        </li>
+        <li class={`rd-guias${isGuide ? ' rd-active' : ''}`}>
+          <details class="rd-guias__d">
+            <summary class="rd-guias__summary">
+              Guías <span class="rd-guias__chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="rd-guias__panel">
+              <ul class="rd-guias__list" aria-label="Las 22 guías del Salmo 119">
+                {guidesNav.map((g) => {
+                  const active = current === g.slug;
+                  return (
+                    <li>
+                      <a
+                        class={`rd-guias__item${active ? ' rd-active' : ''}`}
+                        href={`/${g.slug}/`}
+                        {...(active ? { 'aria-current': 'page' } : {})}
+                      >
+                        <span class="rd-guias__he" lang="he">{g.he}</span>
+                        <span class="rd-guias__name">{g.name}</span>
+                        <span class="rd-guias__v">{g.v}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+              <a class="rd-guias__all" href={`/${STUDY_SLUG}/`}>Ver el índice completo →</a>
+            </div>
+          </details>
+        </li>
+      </>
+    )}
+
+    <li class={isAcerca ? 'rd-active' : ''}>
+      <a href="/acerca/" {...(isAcerca ? { 'aria-current': 'page' } : {})}>Acerca</a>
+    </li>
+  </ul>
+</nav>

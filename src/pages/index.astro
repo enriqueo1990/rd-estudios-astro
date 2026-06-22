@@ -1,0 +1,54 @@
+---
+// Portada del sitio: BIBLIOTECA DE ESTUDIOS (portada de front-page.php).
+import Base from '../layouts/Base.astro';
+import { studies, testaments } from '../data/site';
+---
+<Base isHome={true}>
+  <div class="rd-lib">
+    <header class="rd-lib__head rd-container--wide">
+      <span class="rd-lib__eyebrow">Biblioteca de estudios</span>
+      <p class="rd-lib__sub">Recorré las Escrituras libro por libro, a tu ritmo.</p>
+    </header>
+
+    <section class="rd-lib__grid-wrap rd-container--wide">
+      <div class="rd-study-grid">
+        {studies.map((s) => {
+          const available = s.status === 'disponible' && !!s.slug;
+          const eyebrow = testaments[s.testament] ?? '';
+          const tagId = `rd-cardlbl-${s.book.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+          const Card = available ? 'a' : 'div';
+          let coverStyle = `background-color:${s.cover};`;
+          let coverClass = 'rd-study-cover';
+          if (s.coverImg) {
+            coverStyle += `background-image:url(${s.coverImg});`;
+            coverClass += ' rd-study-cover--img';
+          }
+          return (
+            <Card
+              class={`rd-study-card${available ? '' : ' rd-study-card--soon'}`}
+              aria-labelledby={tagId}
+              {...(available ? { href: `/${s.slug}/` } : { 'aria-disabled': 'true' })}
+            >
+              <div class={coverClass} style={coverStyle}>
+                {s.tag && <span class="rd-study-cover__tag">{s.tag}</span>}
+                <span class="rd-study-cover__book">{s.book}</span>
+              </div>
+              <div class="rd-study-body">
+                {eyebrow && <span class="rd-study-eyebrow">{eyebrow}</span>}
+                <h2 class="rd-study-title" id={tagId}>{s.title}</h2>
+                {available ? (
+                  <>
+                    <span class="rd-study-meta">{s.meta}</span>
+                    <span class="rd-study-go">Ver el estudio →</span>
+                  </>
+                ) : (
+                  <span class="rd-study-soon">Próximamente</span>
+                )}
+              </div>
+            </Card>
+          );
+        })}
+      </div>
+    </section>
+  </div>
+</Base>

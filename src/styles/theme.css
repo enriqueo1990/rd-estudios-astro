@@ -1,0 +1,11 @@
+/* ── Layout mínimo del sitio (portado de style.css del tema) ──
+   El design system vive en design-system.css; los componentes del estudio
+   en rd-guia.css. Esto sólo resuelve el ancho del contenedor principal. */
+html, body { margin: 0; padding: 0; background: #f4f1ea; }
+
+.rd-main { width: 100%; }
+.rd-main > .rd,
+.rd-main > article.rd { display: block; width: 100%; }
+
+/* La guía y el índice traen su propio header/hero/footer a todo el ancho. */
+.rd-main img { max-width: 100%; height: auto; }

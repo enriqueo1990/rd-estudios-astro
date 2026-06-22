@@ -1,0 +1,26 @@
+---
+// Renderiza cada página de la serie (guías, introducción, índice, acerca)
+// desde su HTML crudo en src/guias/<slug>.html. El HTML ya viene con los
+// enlaces internos, el PDF y la marca reescritos por scripts/migrate-content.mjs.
+import Base from '../layouts/Base.astro';
+import manifest from '../data/manifest.json';
+
+const guias = import.meta.glob('../guias/*.html', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+export function getStaticPaths() {
+  return manifest.map((it) => ({
+    params: { slug: it.slug },
+    props: { title: it.title, slug: it.slug },
+  }));
+}
+
+const { title, slug } = Astro.props as { title: string; slug: string };
+const html = guias[`../guias/${slug}.html`];
+---
+<Base title={title} current={slug}>
+  <Fragment set:html={html} />
+</Base>

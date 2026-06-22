@@ -1,0 +1,450 @@
+/* =====================================================================
+   RD · DESIGN SYSTEM  —  Ricardo Daglio / Estudios bíblicos
+   ---------------------------------------------------------------------
+   Capa canónica de TOKENS + PRIMITIVAS reutilizables.
+   Se carga en TODO el sitio (antes que rd-guia.css) para que tanto el
+   contenido de los estudios (.rd) como el "chrome" del tema (menú,
+   footer, página Acerca, futuras series) usen la MISMA fuente de verdad.
+
+   Convención de nombres: todo va prefijado con  --rd-*  /  .rd-*
+   Documentación completa: DESIGN-SYSTEM.md (raíz del tema).
+   ===================================================================== */
+
+:root {
+  /* ── COLOR · Pergamino (fondos) ─────────────────────────────── */
+  --rd-bg:          #f4f1ea;  /* fondo base (crema, un toque más limpio) (legacy --cr) */
+  --rd-bg-alt:      #ede8db;  /* fondo alterno                 (legacy --cd) */
+  --rd-surface:     #ffffff;  /* tarjetas sobre pergamino                    */
+
+  /* ── COLOR · Tinta (texto) ──────────────────────────────────── */
+  --rd-ink:         #1c1810;  /* texto/fondo oscuro principal  (legacy --ink)*/
+  --rd-ink-soft:    #3d3628;  /* texto secundario              (legacy --is) */
+  --rd-ink-muted:   #736a5a;  /* texto terciario / metadatos (≥4.5:1) (legacy --im) */
+
+  /* ── COLOR · Oro (acento de marca) ──────────────────────────── */
+  --rd-gold:        #b8923a;  /* oro principal (links, reglas) (legacy --go) */
+  --rd-gold-light:  #d4aa5a;  /* oro claro (sobre fondo oscuro)(legacy --gl) */
+  --rd-gold-faint:  #f0e4c4;  /* oro tenue (fondos destacados) (legacy --gf) */
+  --rd-gold-ink:    #7a6220;  /* oro OSCURO para TEXTO sobre fondo claro (≥4.5:1, WCAG AA) */
+
+  /* ── COLOR · Acento secundario y bordes ─────────────────────── */
+  --rd-rust:        #8b3a2a;  /* terracota (notas, citas)      (legacy --ru) */
+  --rd-border:      #d8ceb8;  /* bordes/divisores              (legacy --br) */
+
+  /* ── TIPOGRAFÍA · Familias ──────────────────────────────────── */
+  --rd-font-display: 'Playfair Display', Georgia, serif; /* títulos */
+  --rd-font-body:    'Lora', Georgia, serif;             /* cuerpo  */
+  --rd-font-label:   'Cormorant Garamond', serif;        /* eyebrows / labels (contenido) */
+  --rd-font-ui:      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; /* INTERFAZ: nav, datos, botones, catálogo */
+
+  /* ── TIPOGRAFÍA · Escala ────────────────────────────────────── */
+  --rd-text-base:   1.125rem; /* cuerpo base = 18px; en rem para respetar el tamaño de fuente del navegador (accesibilidad) */
+  --rd-leading-body: 1.7;     /* interlineado de cuerpo (lectura larga) */
+  --rd-h1:          2.6rem;
+  --rd-h2:          1.75rem;
+  --rd-h3:          1.15rem;
+  --rd-label:       .72rem;   /* eyebrows en mayúsculas */
+  --rd-tracking:    .3em;     /* tracking de eyebrows   */
+
+  /* ── ESPACIADO ──────────────────────────────────────────────── */
+  --rd-space-1: 8px;
+  --rd-space-2: 12px;
+  --rd-space-3: 16px;
+  --rd-space-4: 24px;
+  --rd-space-5: 32px;
+  --rd-space-6: 48px;
+  --rd-space-7: 56px;   /* padding vertical de sección */
+  --rd-space-8: 80px;
+
+  /* ── FORMA ──────────────────────────────────────────────────── */
+  --rd-radius:      2px;
+  --rd-radius-lg:   4px;
+  --rd-radius-card: 16px;     /* tarjetas de la biblioteca (más moderno) */
+  --rd-rule:        1px solid var(--rd-border);
+  --rd-shadow:      0 8px 32px rgba(28, 24, 16, .08);
+  --rd-shadow-gold: 0 4px 20px rgba(184, 146, 58, .12);
+  --rd-shadow-card: 0 6px 24px rgba(27, 23, 18, .08);
+
+  /* ── LAYOUT ─────────────────────────────────────────────────── */
+  --rd-container:     640px;  /* ancho de lectura (guías) → ~68 caracteres por línea con cuerpo 18px (medido) */
+  --rd-container-wide: 900px; /* ancho amplio (índice, listados) */
+
+  /* ── MOVIMIENTO ─────────────────────────────────────────────── */
+  --rd-transition: .2s ease;
+}
+
+/* =====================================================================
+   PRIMITIVAS REUTILIZABLES
+   Para el chrome del tema (menú, footer, página Acerca) y nuevas series.
+   El contenido de los estudios usa sus propias clases en rd-guia.css.
+   ===================================================================== */
+
+/* ── Contenedor de lectura ──────────────────────────────────────── */
+.rd-container      { max-width: var(--rd-container);      margin: 0 auto; padding: 0 var(--rd-space-4); }
+.rd-container--wide{ max-width: var(--rd-container-wide); margin: 0 auto; padding: 0 var(--rd-space-4); }
+
+/* ── Eyebrow (rótulo en mayúsculas con tracking) ────────────────── */
+.rd-eyebrow {
+  font-family: var(--rd-font-ui);
+  font-size: var(--rd-label);
+  letter-spacing: var(--rd-tracking);
+  text-transform: uppercase;
+  color: var(--rd-gold);
+  display: block;
+}
+
+/* ── Títulos ────────────────────────────────────────────────────── */
+.rd-h1 { font-family: var(--rd-font-display); font-size: var(--rd-h1); font-weight: 700; line-height: 1.2;  color: var(--rd-ink); }
+.rd-h2 { font-family: var(--rd-font-display); font-size: var(--rd-h2); font-weight: 600; line-height: 1.3;  color: var(--rd-ink); }
+.rd-h3 { font-family: var(--rd-font-display); font-size: var(--rd-h3); font-weight: 600; color: var(--rd-ink-soft); }
+
+/* ── Botones ────────────────────────────────────────────────────── */
+.rd-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--rd-gold); color: var(--rd-ink);
+  font-family: var(--rd-font-ui); font-size: .85rem;
+  letter-spacing: .2em; text-transform: uppercase; font-weight: 600;
+  text-decoration: none; padding: 13px 26px;
+  border: 1px solid var(--rd-gold); border-radius: var(--rd-radius);
+  transition: background var(--rd-transition), color var(--rd-transition);
+  cursor: pointer;
+}
+.rd-btn:hover { background: var(--rd-gold-light); border-color: var(--rd-gold-light); }
+
+.rd-btn--ghost { background: transparent; color: var(--rd-gold); }
+.rd-btn--ghost:hover { background: var(--rd-gold); color: var(--rd-ink); }
+
+/* La portada del estudio (#idx) resetea el padding de sus descendientes con
+   `#idx *{padding:0}` (lleva ID → gana por especificidad y deja el texto
+   pegado al borde). Restauramos el padding del botón ahí dentro. */
+#idx .rd-btn { padding: 13px 26px; }
+
+/* ── Tarjeta ────────────────────────────────────────────────────── */
+.rd-card {
+  background: var(--rd-surface); border: var(--rd-rule);
+  border-radius: var(--rd-radius); padding: var(--rd-space-4);
+}
+
+/* ── Barra de navegación del sitio (menú global) ───────────────── */
+.rd-nav {
+  background: var(--rd-bg); color: var(--rd-ink-soft);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--rd-space-5); padding: 18px 40px;
+  border-bottom: 1px solid var(--rd-border);
+  font-family: var(--rd-font-ui); font-size: 14px;
+}
+.rd-nav a { color: var(--rd-ink-soft); text-decoration: none; transition: color var(--rd-transition); }
+.rd-nav a:hover { color: var(--rd-gold-ink); }
+.rd-nav .rd-nav-brand { font-family: var(--rd-font-display); color: var(--rd-ink); font-size: 1.2rem; font-weight: 600; }
+.rd-nav .rd-nav-brand:hover { color: var(--rd-ink); }
+.rd-nav ul { list-style: none; display: flex; align-items: center; gap: var(--rd-space-5); margin: 0; padding: 0; font-weight: 500; }
+.rd-nav .current-menu-item > a,
+.rd-nav .rd-active > a { color: var(--rd-gold-ink); }
+
+/* ── Footer del sitio ──────────────────────────────────────────── */
+/* Footer mínimo: una sola línea de atribución, discreta. */
+.rd-site-footer {
+  background: var(--rd-bg);
+  border-top: 1px solid var(--rd-border);
+  padding: 16px 24px;
+  text-align: center;
+  font-family: var(--rd-font-ui);
+}
+.rd-footer-line { margin: 0; font-size: .76rem; color: var(--rd-ink-muted); }
+
+/* ── Accesibilidad ─────────────────────────────────────────────── */
+/* Foco de teclado visible en todo interactivo (WCAG 2.4.7).
+   El oro claro funciona sobre fondos claros y oscuros. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--rd-gold-light);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Enlace "saltar al contenido" (visible solo con teclado). */
+.rd-skip-link {
+  position: absolute; left: 8px; top: -60px; z-index: 1000;
+  background: var(--rd-ink); color: var(--rd-bg);
+  padding: 10px 18px; border-radius: var(--rd-radius);
+  font-family: var(--rd-font-ui); letter-spacing: .1em; text-decoration: none;
+  transition: top var(--rd-transition);
+}
+.rd-skip-link:focus { top: 8px; }
+
+/* Áreas táctiles ≥44px en menú y footer (WCAG 2.5.5) sin alterar el alto visual. */
+.rd-nav a { display: inline-block; padding: 12px 2px; margin: -12px 0; }
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .rd-nav { flex-direction: column; gap: var(--rd-space-3); padding: 16px 22px; }
+  .rd-nav ul { flex-wrap: wrap; justify-content: center; gap: var(--rd-space-4); }
+  /* En el menú apilado: sin margen negativo (evita solape de áreas táctiles). */
+  .rd-nav a { margin: 0; min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* =====================================================================
+   NAVEGACIÓN — Mejoras de wayfinding
+   1) Menú desplegable "Guías" en el nav global (las 22 desde cualquier página).
+   2) Barra de secciones dentro de una guía + progreso de lectura (inyectada por JS).
+   3) Estado "leído" en las tarjetas del índice (progreso de la serie).
+   Disclosure nativo <details> → accesible por teclado y funcional sin JS.
+   ===================================================================== */
+
+/* ── 1) Menú "Guías" ─────────────────────────────────────────────── */
+.rd-nav { position: relative; z-index: 50; } /* el panel queda por encima del contenido */
+.rd-guias { position: relative; }
+.rd-guias__d > summary {
+  list-style: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--rd-ink-soft); /* igual que los demás enlaces del nav (barra clara) */
+  padding: 12px 2px; margin: -12px 0; /* misma área táctil que .rd-nav a */
+}
+.rd-guias__d > summary::-webkit-details-marker { display: none; } /* oculta el triángulo nativo */
+.rd-guias__d > summary:hover,
+.rd-guias__d[open] > summary { color: var(--rd-gold-ink); }
+.rd-guias.rd-active .rd-guias__d > summary { color: var(--rd-gold-ink); } /* activo: estás en una guía */
+.rd-guias__chev { font-size: .85em; transition: transform var(--rd-transition); }
+.rd-guias__d[open] .rd-guias__chev { transform: rotate(180deg); }
+
+.rd-guias__panel {
+  position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
+  width: min(540px, calc(100vw - 32px));
+  background: var(--rd-surface); color: var(--rd-ink);
+  border: 1px solid var(--rd-border); border-radius: var(--rd-radius-lg);
+  box-shadow: var(--rd-shadow);
+  padding: var(--rd-space-3);
+  z-index: 60;
+}
+/* .rd-nav prefijo: le gana a `.rd-nav ul{display:flex}` (mayor especificidad). */
+.rd-nav .rd-guias__list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  max-height: min(64vh, 460px); overflow-y: auto;
+}
+.rd-nav .rd-guias__item {
+  display: grid; grid-template-columns: 1.5em 1fr auto; align-items: baseline; gap: 10px;
+  padding: 9px 12px; margin: 0; min-height: 0; border-radius: var(--rd-radius);
+  text-decoration: none; color: var(--rd-ink-soft);
+  text-transform: none; letter-spacing: normal;
+  transition: background var(--rd-transition);
+}
+.rd-nav .rd-guias__item:hover,
+.rd-nav .rd-guias__item:focus-visible,
+.rd-nav .rd-guias__item.rd-active { background: var(--rd-gold-faint); color: var(--rd-ink-soft); }
+.rd-guias__he   { font-family: var(--rd-font-display); color: var(--rd-gold-ink); font-size: 1.15rem; line-height: 1; }
+.rd-guias__name { font-family: var(--rd-font-ui); text-transform: uppercase; letter-spacing: .12em; font-size: .82rem; color: var(--rd-ink); }
+.rd-guias__v    { font-family: var(--rd-font-ui); color: var(--rd-ink-muted); font-size: .8rem; letter-spacing: .04em; white-space: nowrap; }
+.rd-nav .rd-guias__all {
+  display: block; margin-top: var(--rd-space-2); padding-top: var(--rd-space-2);
+  border-top: 1px solid var(--rd-border);
+  text-align: center; text-decoration: none;
+  font-family: var(--rd-font-ui); text-transform: uppercase; letter-spacing: .18em;
+  font-size: .74rem; color: var(--rd-gold-ink);
+}
+.rd-nav .rd-guias__all:hover { color: var(--rd-gold); }
+
+/* ── 2) Barra de secciones dentro de la guía (sticky) + progreso ──
+   Va inyectada DENTRO de <article class="rd">, así que los selectores se
+   prefijan con .rd para ganarle al reset `.rd *{margin:0;padding:0}`
+   (misma especificidad, pero rd-guia.css carga después). */
+.rd .rd-guidenav {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--rd-bg); border-bottom: 1px solid var(--rd-border);
+  box-shadow: 0 8px 18px -16px rgba(28, 24, 16, .4);
+}
+/* Si hay barra de admin de WordPress (usuario logueado), no la tapamos. */
+body.admin-bar .rd .rd-guidenav { top: 32px; }
+@media screen and (max-width: 782px) { body.admin-bar .rd .rd-guidenav { top: 46px; } }
+.rd .rd-guidenav__inner { max-width: var(--rd-container); margin: 0 auto; padding: 0 var(--rd-space-4); }
+.rd .rd-guidenav__summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0;
+}
+.rd .rd-guidenav__summary::-webkit-details-marker { display: none; }
+.rd .rd-guidenav__eyebrow {
+  font-family: var(--rd-font-ui); text-transform: uppercase; letter-spacing: .25em;
+  font-size: .68rem; color: var(--rd-gold-ink); white-space: nowrap;
+}
+.rd .rd-guidenav__current {
+  font-family: var(--rd-font-display); font-size: 1rem; color: var(--rd-ink);
+  flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rd .rd-guidenav__chev { color: var(--rd-ink-muted); transition: transform var(--rd-transition); }
+.rd .rd-guidenav__d[open] .rd-guidenav__chev { transform: rotate(180deg); }
+.rd .rd-guidenav__list {
+  list-style: none; margin: 0; padding: 2px 0 14px;
+  display: flex; flex-wrap: wrap; gap: 6px 8px;
+}
+.rd .rd-guidenav__list a {
+  display: inline-block; text-decoration: none;
+  font-family: var(--rd-font-ui); text-transform: uppercase; letter-spacing: .14em;
+  font-size: .72rem; color: var(--rd-ink-muted);
+  padding: 7px 13px; border-radius: 999px; border: 1px solid transparent;
+  transition: background var(--rd-transition), color var(--rd-transition), border-color var(--rd-transition);
+}
+.rd .rd-guidenav__list a:hover { color: var(--rd-ink); background: var(--rd-gold-faint); }
+.rd .rd-guidenav__list a.is-active { color: var(--rd-gold-ink); background: var(--rd-gold-faint); border-color: var(--rd-border); }
+.rd .rd-guidenav__progress { height: 2px; }
+.rd .rd-guidenav__progress > i { display: block; height: 100%; width: 0; background: var(--rd-gold); transition: width .12s linear; }
+
+/* Las anclas no quedan tapadas por la barra pegajosa al saltar. */
+.rd section[id] { scroll-margin-top: 70px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* ── 3) Estado "leído" en las tarjetas del índice ────────────────── */
+/* La espina dorada (normalmente sólo en hover) queda fija en lo ya leído. */
+#idx .gc.is-read::before { transform: scaleY(1); opacity: .4; }
+#idx .gc.is-read .gc-num::before { content: '✓ '; color: var(--rd-gold-light); }
+
+/* ── Íconos monoline (reemplazan los emojis de color en notas y tarjetas) ──
+   Prefijo .rd para ganarle al reset `.rd *{margin:0}`. stroke=currentColor:
+   heredan el color del rótulo (rust en .il, oro-tinta en las tarjetas). */
+.rd svg.rd-emi { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.18em; }
+.rd .ib .il svg.rd-emi { margin-right: .5em; }              /* inline en el rótulo de nota */
+.rd .ac .ai { color: var(--rd-gold-ink); }                  /* el ícono de tarjeta toma este color */
+.rd .ac .ai svg.rd-emi { width: 1.5rem; height: 1.5rem; }   /* ícono de tarjeta, más grande */
+
+/* ── Responsive: menú "Guías" apilado y barra de secciones compacta ── */
+@media (max-width: 640px) {
+  .rd-guias { width: 100%; }
+  .rd-guias__d > summary { justify-content: center; min-height: 44px; margin: 0; }
+  .rd-guias__panel {
+    position: static; transform: none; width: 100%;
+    box-shadow: none; margin-top: var(--rd-space-2);
+  }
+  .rd-nav .rd-guias__list { grid-template-columns: 1fr; max-height: 56vh; }
+  .rd .rd-guidenav__eyebrow { display: none; } /* gana ancho para el título de sección */
+}
+
+/* =====================================================================
+   BIBLIOTECA DE ESTUDIOS — portada (front-page.php)
+   Catálogo tipo "plataforma de cursos": tapas con imagen destacada (o color
+   de respaldo), interfaz en sans (--rd-font-ui), radio amplio y profundidad.
+   ===================================================================== */
+.rd-lib { padding-bottom: var(--rd-space-8); }
+.rd-lib__head { padding-block: var(--rd-space-7) var(--rd-space-5); }
+.rd-lib__eyebrow {
+  font-family: var(--rd-font-ui); text-transform: uppercase; letter-spacing: .16em;
+  font-size: .8rem; font-weight: 600; color: var(--rd-gold-ink);
+  display: block; margin-bottom: 12px;
+}
+.rd-lib__sub { font-family: var(--rd-font-body); font-size: 1.05rem; color: var(--rd-ink-muted); max-width: 30em; line-height: 1.55; }
+
+.rd-study-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--rd-space-4);
+}
+.rd-study-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--rd-surface); border: 1px solid var(--rd-border);
+  border-radius: var(--rd-radius-card); box-shadow: var(--rd-shadow-card);
+  text-decoration: none; color: inherit;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+a.rd-study-card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(27, 23, 18, .16); }
+
+.rd-study-cover {
+  aspect-ratio: 3 / 2; position: relative;
+  display: flex; align-items: flex-end; padding: 16px;
+  background-size: cover; background-position: center;
+}
+/* Scrim sólo cuando hay imagen, para que el título se lea sobre la foto. */
+.rd-study-cover--img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(20,16,12,.62), rgba(20,16,12,0) 58%);
+}
+.rd-study-cover__tag {
+  position: absolute; top: 14px; left: 14px; z-index: 1;
+  font-family: var(--rd-font-ui); font-size: .62rem; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase; color: #fff;
+  background: rgba(255,255,255,.2); padding: 4px 10px; border-radius: 30px;
+}
+.rd-study-cover__book {
+  position: relative; z-index: 1;
+  font-family: var(--rd-font-display); font-weight: 600; font-size: 1.5rem; line-height: 1.05;
+  color: #f6f2e9; text-shadow: 0 1px 12px rgba(0,0,0,.4);
+}
+.rd-study-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.rd-study-eyebrow {
+  font-family: var(--rd-font-ui); font-size: .62rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--rd-gold-ink); margin-bottom: 6px;
+}
+.rd-study-title { font-family: var(--rd-font-display); font-size: 1.15rem; font-weight: 600; color: var(--rd-ink); line-height: 1.25; margin: 0 0 10px; flex: 1; }
+.rd-study-meta { font-family: var(--rd-font-ui); font-size: .82rem; color: var(--rd-ink-muted); }
+.rd-study-go {
+  font-family: var(--rd-font-ui); font-size: .72rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--rd-gold-ink); margin-top: 12px;
+}
+a.rd-study-card:hover .rd-study-go { color: var(--rd-gold); }
+
+.rd-study-card--soon { opacity: .9; }
+.rd-study-card--soon .rd-study-cover { filter: saturate(.72); }
+.rd-study-soon {
+  align-self: flex-start; font-family: var(--rd-font-ui); font-size: .68rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--rd-rust);
+  border: 1px solid var(--rd-border); border-radius: 30px; padding: 4px 11px; margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+  .rd-study-grid { grid-template-columns: 1fr 1fr; gap: var(--rd-space-3); }
+}
+@media (max-width: 420px) {
+  .rd-study-grid { grid-template-columns: 1fr; }
+}
+
+/* =====================================================================
+   IMPRESIÓN — Muchas personas de este público imprimen las guías para
+   estudiar en papel. Sin esto, la página imprime: bloques oscuros que
+   chupan tóner (o texto claro invisible al no imprimirse el fondo),
+   el video, el cromo del sitio y secciones en blanco (la animación de
+   aparición las deja en opacity:0). Esto lo corrige todo.
+   ===================================================================== */
+@media print {
+  /* 1) Cromo y elementos no imprimibles. */
+  #wpadminbar,
+  .rd-nav, .rd-site-footer, .rd-skip-link,
+  .rd .rd-guidenav, .rd .sh, .rd footer,
+  .rd .vw,        /* iframe de YouTube */
+  .rd .pdfd,      /* franja de descarga de PDF */
+  .rd .pg, .rd .ng /* navegación anterior/siguiente */ { display: none !important; }
+
+  /* 2) CRÍTICO: la aparición progresiva no debe dejar secciones invisibles. */
+  .rd section { opacity: 1 !important; transform: none !important; }
+
+  /* 3) Todo a negro sobre blanco. */
+  html, body, .rd, #idx { background: #fff !important; color: #1c1810 !important; }
+
+  /* 4) Bloques que eran oscuros → blanco con texto oscuro (si no, el texto
+        claro queda invisible: el navegador no imprime los fondos). */
+  .rd .hero, .rd .cf, .rd .dc, .rd .pb, .rd .cta, .rd .sgh,
+  #idx .hero, #idx .st, #idx .gc-top, #idx .cta {
+    background: #fff !important; box-shadow: none !important;
+    border: 1px solid #bbb !important;
+  }
+  .rd .hero *, .rd .cf *, .rd .dc *, .rd .pb *, .rd .cta *,
+  #idx .hero *, #idx .st *, #idx .cta *,
+  .rd .sgh, .rd .hl, .rd .dn, #idx .sn,
+  .rd a { color: #1c1810 !important; opacity: 1 !important; }
+
+  /* 5) Decoraciones de fondo fuera. */
+  .rd .hero::before, .rd .hero::after, #idx .hero::before { display: none !important; }
+
+  /* 6) Tipografía y ancho de impresión (ocupa la hoja, sin columnas estrechas). */
+  .rd, #idx { font-size: 11.5pt !important; line-height: 1.5 !important; }
+  .rd .cnt, #idx .cnt { max-width: 100% !important; padding: 0 !important; }
+  .rd section { padding: 16px 0 !important; border-bottom: 1px solid #ccc !important; }
+  .rd a { text-decoration: none !important; }
+
+  /* 7) Evitar cortes de página feos a mitad de un bloque. */
+  .rd section, .rd .ib, .rd .sb, .rd .pb, .rd .pq,
+  .rd .ac, .rd .qitem, .rd .dc, .rd .vt { break-inside: avoid; page-break-inside: avoid; }
+  .rd h2, .rd h3 { break-after: avoid; page-break-after: avoid; }
+
+  @page { margin: 1.8cm; }
+}
