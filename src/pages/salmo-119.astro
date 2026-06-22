@@ -1,0 +1,84 @@
+---
+// Landing del estudio Salmo 119 (rediseño): hero + acerca + stats +
+// índice de las 22 estrofas + CTA de video. Reemplaza el viejo indice.html.
+import Base from '../layouts/Base.astro';
+import { guidesNav, guideTitles } from '../data/site';
+
+const stats = [
+  { value: '22',  label: 'Guías de estudio' },
+  { value: '176', label: 'Versículos' },
+  { value: '220', label: 'Preguntas' },
+  { value: '22',  label: 'Letras hebreas' },
+];
+const guides = guidesNav.map((g, i) => ({
+  ...g,
+  n: String(i + 1).padStart(2, '0'),
+  title: guideTitles[i],
+}));
+---
+<Base title="El Salmo de la Palabra" current="salmo-119">
+  <section class="landing-hero">
+    <div class="landing-hero__wm" aria-hidden="true" lang="he">א</div>
+    <div class="landing-hero__inner">
+      <span class="eyebrow">Serie completa · 22 guías de estudio</span>
+      <h1>El Salmo de la Palabra</h1>
+      <div class="rule"></div>
+      <p class="landing-quote">«¡Oh, cuánto amo yo tu ley! Todo el día es ella mi meditación.»</p>
+      <p class="landing-ref">Salmo 119:97</p>
+      <div class="landing-cta">
+        <a class="btn btn--dark" href="/salmo-119-introduccion/">Empezá aquí · Introducción</a>
+        <a class="btn btn--outline" href="/salmo-119-guia-01/">Ir a la guía 1 →</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="landing-main">
+    <section class="about">
+      <div class="about__label section-label">Acerca de la serie</div>
+      <div class="about__body">
+        <p class="lead">El Salmo 119 es el capítulo más extenso de las Escrituras y constituye una meditación profunda sobre la Palabra de Dios. A lo largo de 176 versículos organizados en 22 estrofas —una por letra del alefato hebreo— el salmista despliega su amor, su dependencia y su adoración por la Palabra revelada.</p>
+        <p>Esta serie de 22 guías acompaña la predicación completa del salmo. Cada guía incluye contexto histórico y literario, desarrollo teológico, citas de comentaristas reformados, preguntas de reflexión y recursos para profundizar.</p>
+      </div>
+    </section>
+
+    <section class="stats">
+      {stats.map((s) => (
+        <div class="stat">
+          <div class="stat__value">{s.value}</div>
+          <div class="stat__label">{s.label}</div>
+        </div>
+      ))}
+    </section>
+
+    <section class="index-head">
+      <span class="section-label">Índice</span>
+      <div class="index-head__row">
+        <h2>Las 22 estrofas del Salmo</h2>
+        <span class="index-head__hint">Seleccioná una guía para comenzar</span>
+      </div>
+    </section>
+
+    <section class="guides-grid">
+      {guides.map((g) => (
+        <a class="guide-card" href={`/${g.slug}/`}>
+          <div class="guide-card__top">
+            <span class="guide-card__letter" lang="he">{g.he}</span>
+            <span class="guide-card__n">Guía {g.n}</span>
+          </div>
+          <div class="guide-card__name">{g.name}</div>
+          <div class="guide-card__ref">Salmo 119:{g.v}</div>
+          <div class="guide-card__title">{g.title}</div>
+          <div class="guide-card__cta">Leer guía →</div>
+        </a>
+      ))}
+    </section>
+
+    <section class="cta-card">
+      <div class="cta-card__body">
+        <span class="section-label">Serie en video</span>
+        <p>Todos los sermones están disponibles en YouTube. Podés ver la serie completa en la lista de reproducción.</p>
+      </div>
+      <a class="btn btn--dark" href="https://www.youtube.com/results?search_query=Ricardo+Daglio+Salmo+119" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+    </section>
+  </div>
+</Base>

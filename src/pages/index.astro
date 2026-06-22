@@ -1,54 +1,163 @@
 ---
-// Portada del sitio: BIBLIOTECA DE ESTUDIOS (portada de front-page.php).
+// Portada: BIBLIOTECA DE ESTUDIOS (rediseño). Buscador + filtros por
+// testamento y categoría, con tarjetas de cada serie. Filtrado en cliente.
 import Base from '../layouts/Base.astro';
-import { studies, testaments } from '../data/site';
+import { studies, testamentOptions, categoryOptions } from '../data/site';
+
+const count = (group: 't' | 'c', key: string) => {
+  if (key === 'all') return studies.length;
+  return studies.filter((s) => (group === 't' ? s.testamentKey : s.categoryKey) === key).length;
+};
+const total = studies.length;
 ---
 <Base isHome={true}>
-  <div class="rd-lib">
-    <header class="rd-lib__head rd-container--wide">
-      <span class="rd-lib__eyebrow">Biblioteca de estudios</span>
-      <p class="rd-lib__sub">Recorré las Escrituras libro por libro, a tu ritmo.</p>
-    </header>
+  <main class="home-main">
+    <div class="home-hero">
+      <span class="eyebrow">Biblioteca de estudios</span>
+      <h1>Recorré las Escrituras<br />libro por libro, a tu ritmo.</h1>
+      <p>Guías de estudio bíblico para meditar la Palabra con profundidad, una porción a la vez.</p>
+    </div>
 
-    <section class="rd-lib__grid-wrap rd-container--wide">
-      <div class="rd-study-grid">
-        {studies.map((s) => {
-          const available = s.status === 'disponible' && !!s.slug;
-          const eyebrow = testaments[s.testament] ?? '';
-          const tagId = `rd-cardlbl-${s.book.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-          const Card = available ? 'a' : 'div';
-          let coverStyle = `background-color:${s.cover};`;
-          let coverClass = 'rd-study-cover';
-          if (s.coverImg) {
-            coverStyle += `background-image:url(${s.coverImg});`;
-            coverClass += ' rd-study-cover--img';
-          }
-          return (
-            <Card
-              class={`rd-study-card${available ? '' : ' rd-study-card--soon'}`}
-              aria-labelledby={tagId}
-              {...(available ? { href: `/${s.slug}/` } : { 'aria-disabled': 'true' })}
-            >
-              <div class={coverClass} style={coverStyle}>
-                {s.tag && <span class="rd-study-cover__tag">{s.tag}</span>}
-                <span class="rd-study-cover__book">{s.book}</span>
-              </div>
-              <div class="rd-study-body">
-                {eyebrow && <span class="rd-study-eyebrow">{eyebrow}</span>}
-                <h2 class="rd-study-title" id={tagId}>{s.title}</h2>
-                {available ? (
-                  <>
-                    <span class="rd-study-meta">{s.meta}</span>
-                    <span class="rd-study-go">Ver el estudio →</span>
-                  </>
-                ) : (
-                  <span class="rd-study-soon">Próximamente</span>
-                )}
-              </div>
-            </Card>
-          );
-        })}
+    <div class="home-layout">
+      <aside class="home-aside">
+        <input id="rd-search" class="search-input" type="search" placeholder="Buscar libro o estudio…" aria-label="Buscar libro o estudio" />
+
+        <div class="filter-group">
+          <div class="filter-group__label">Testamento</div>
+          <div class="filter-list">
+            {testamentOptions.map((opt) => (
+              <button type="button" class={`filter-item${opt.key === 'all' ? ' is-active' : ''}`} data-group="t" data-key={opt.key}>
+                <span>{opt.label}</span><span class="filter-item__count">{count('t', opt.key)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group__label">Categoría</div>
+          <div class="filter-list">
+            {categoryOptions.map((opt) => (
+              <button type="button" class={`filter-item${opt.key === 'all' ? ' is-active' : ''}`} data-group="c" data-key={opt.key}>
+                <span>{opt.label}</span><span class="filter-item__count">{count('c', opt.key)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </aside>
+
+      <div class="home-results">
+        <div class="results-head">
+          <span class="results-count" id="rd-result-count">{total} estudios</span>
+          <button type="button" class="clear-filters" id="rd-clear" hidden>Limpiar filtros ✕</button>
+        </div>
+
+        <div class="study-grid" id="rd-grid">
+          {studies.map((s) => {
+            const Tag = s.available ? 'a' : 'div';
+            const text = `${s.book} ${s.subtitle} ${s.category}`.toLowerCase();
+            return (
+              <Tag
+                class={`study-card${s.available ? '' : ' study-card--soon'}`}
+                data-testament={s.testamentKey}
+                data-category={s.categoryKey}
+                data-text={text}
+                {...(s.available ? { href: `/${s.slug}/` } : {})}
+              >
+                <div class="study-card__accent"></div>
+                <div class="study-card__body">
+                  <div class="study-card__top">
+                    <span class="study-card__cat">{s.category}</span>
+                    <span class="study-card__tag">{s.tag}</span>
+                  </div>
+                  <div class="study-card__mid">
+                    <div class="study-card__book">{s.book}</div>
+                    <div class="study-card__sub">{s.subtitle}</div>
+                  </div>
+                  {s.available ? (
+                    <div class="study-card__foot">
+                      <span class="study-card__meta">{s.meta}</span>
+                      <span class="study-card__go">Ver el estudio <span>→</span></span>
+                    </div>
+                  ) : (
+                    <span class="study-card__soonpill">Próximamente</span>
+                  )}
+                </div>
+              </Tag>
+            );
+          })}
+        </div>
+
+        <div class="no-results" id="rd-noresults" hidden>
+          <div class="no-results__t">No se encontraron estudios</div>
+          <div class="no-results__d">Probá con otra búsqueda o quitá los filtros.</div>
+          <button type="button" class="btn btn--dark" id="rd-clear-2">Limpiar filtros</button>
+        </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </main>
 </Base>
+
+<script>
+  const search = document.getElementById('rd-search') as HTMLInputElement | null;
+  const grid = document.getElementById('rd-grid');
+  const countEl = document.getElementById('rd-result-count');
+  const clearBtn = document.getElementById('rd-clear');
+  const clearBtn2 = document.getElementById('rd-clear-2');
+  const noResults = document.getElementById('rd-noresults');
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-item'));
+  const cards = grid ? Array.from(grid.querySelectorAll<HTMLElement>('.study-card')) : [];
+
+  const state = { query: '', testament: 'all', category: 'all' };
+
+  function apply() {
+    const q = state.query.trim().toLowerCase();
+    let visible = 0;
+    for (const card of cards) {
+      const t = card.dataset.testament || '';
+      const c = card.dataset.category || '';
+      const text = card.dataset.text || '';
+      const show =
+        (state.testament === 'all' || t === state.testament) &&
+        (state.category === 'all' || c === state.category) &&
+        (q === '' || text.includes(q));
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    }
+    if (countEl) countEl.textContent = visible === 1 ? '1 estudio' : `${visible} estudios`;
+    const hasFilters = q !== '' || state.testament !== 'all' || state.category !== 'all';
+    if (clearBtn) clearBtn.hidden = !hasFilters;
+    if (noResults) noResults.hidden = visible !== 0;
+    if (grid) (grid as HTMLElement).style.display = visible === 0 ? 'none' : '';
+  }
+
+  function setActive(group: string, key: string) {
+    for (const btn of filterBtns) {
+      if (btn.dataset.group === group) btn.classList.toggle('is-active', btn.dataset.key === key);
+    }
+  }
+
+  for (const btn of filterBtns) {
+    btn.addEventListener('click', () => {
+      const group = btn.dataset.group!;
+      const key = btn.dataset.key!;
+      if (group === 't') state.testament = key;
+      else state.category = key;
+      setActive(group, key);
+      apply();
+    });
+  }
+
+  search?.addEventListener('input', () => { state.query = search.value; apply(); });
+
+  function clearAll() {
+    state.query = '';
+    state.testament = 'all';
+    state.category = 'all';
+    if (search) search.value = '';
+    setActive('t', 'all');
+    setActive('c', 'all');
+    apply();
+  }
+  clearBtn?.addEventListener('click', clearAll);
+  clearBtn2?.addEventListener('click', clearAll);
+</script>

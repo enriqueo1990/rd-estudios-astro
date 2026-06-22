@@ -12,10 +12,14 @@ const guias = import.meta.glob('../guias/*.html', {
 }) as Record<string, string>;
 
 export function getStaticPaths() {
-  return manifest.map((it) => ({
-    params: { slug: it.slug },
-    props: { title: it.title, slug: it.slug },
-  }));
+  // El índice del estudio (type 'index', slug 'salmo-119') lo sirve la
+  // landing dedicada salmo-119.astro; acá generamos guías, intro y acerca.
+  return manifest
+    .filter((it) => it.type !== 'index')
+    .map((it) => ({
+      params: { slug: it.slug },
+      props: { title: it.title, slug: it.slug },
+    }));
 }
 
 const { title, slug } = Astro.props as { title: string; slug: string };

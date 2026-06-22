@@ -1,12 +1,14 @@
 ---
-// Layout base: <head> + navegación + pie (portado de header.php / footer.php).
-// El orden de las hojas importa: tokens (design-system) antes que componentes.
+// Layout base (rediseño minimalista). El chrome (header/footer/home/landing)
+// usa site.css + Hanken Grotesk; el cuerpo editorial de las guías (.rd) sigue
+// usando design-system.css + rd-guia.css hasta su re-skin.
 import '../styles/design-system.css';
 import '../styles/rd-guia.css';
-import '../styles/theme.css';
-import { SITE_NAME, SITE_DESC, LOCALE, FONTS_HREF, FAVICON } from '../data/site';
-import Nav from '../components/Nav.astro';
-import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/guia-reskin.css';
+import '../styles/site.css';
+import { SITE_NAME, SITE_DESC, LOCALE, HANKEN_HREF, FAVICON } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title?: string;
@@ -29,11 +31,11 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href={FONTS_HREF} />
+    <link rel="stylesheet" href={HANKEN_HREF} />
 
     {canonical && <link rel="canonical" href={canonical} />}
 
-    <!-- Open Graph / Twitter (para que se vea bien al compartir). -->
+    <!-- Open Graph / Twitter -->
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title ?? SITE_NAME} />
@@ -43,17 +45,17 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta name="twitter:card" content="summary" />
   </head>
   <body>
-    <a class="rd-skip-link" href="#rd-content">Saltar al contenido</a>
+    <a class="skip-link" href="#rd-content">Saltar al contenido</a>
 
-    <Nav current={current} isHome={isHome} />
+    <Header current={current} isHome={isHome} />
 
-    <main class="rd-main" id="rd-content" tabindex="-1">
+    <main id="rd-content" tabindex="-1">
       <slot />
     </main>
 
-    <SiteFooter />
+    <Footer />
 
-    <!-- Comportamiento compartido (aparición de secciones, índice interno). -->
+    <!-- Comportamiento del contenido de las guías (aparición de secciones, índice). -->
     <script src="/rd-guia.js" defer></script>
   </body>
 </html>

@@ -182,9 +182,11 @@ textarea:focus-visible {
 /* ── Responsive ────────────────────────────────────────────────── */
 @media (max-width: 640px) {
   .rd-nav { flex-direction: column; gap: var(--rd-space-3); padding: 16px 22px; }
-  .rd-nav ul { flex-wrap: wrap; justify-content: center; gap: var(--rd-space-4); }
-  /* En el menú apilado: sin margen negativo (evita solape de áreas táctiles). */
-  .rd-nav a { margin: 0; min-height: 44px; display: inline-flex; align-items: center; }
+  /* Menú apilado en columna: cada ítem a todo el ancho y centrado. */
+  .rd-nav ul { flex-direction: column; align-items: stretch; width: 100%; gap: 2px; }
+  .rd-nav > ul > li { width: 100%; text-align: center; }
+  /* Sin margen negativo (evita solape de áreas táctiles); enlace centrado a todo el ancho. */
+  .rd-nav a { margin: 0; min-height: 44px; display: flex; align-items: center; justify-content: center; }
 }
 
 /* =====================================================================
@@ -313,7 +315,7 @@ body.admin-bar .rd .rd-guidenav { top: 32px; }
 /* ── Responsive: menú "Guías" apilado y barra de secciones compacta ── */
 @media (max-width: 640px) {
   .rd-guias { width: 100%; }
-  .rd-guias__d > summary { justify-content: center; min-height: 44px; margin: 0; }
+  .rd-guias__d > summary { display: flex; justify-content: center; min-height: 44px; margin: 0; }
   .rd-guias__panel {
     position: static; transform: none; width: 100%;
     box-shadow: none; margin-top: var(--rd-space-2);

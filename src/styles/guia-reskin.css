@@ -1,0 +1,106 @@
+/* =====================================================================
+   RD · Re-skin de las guías al rediseño minimalista.
+   Se carga DESPUÉS de rd-guia.css. No toca el HTML de las guías:
+   (1) redefine los tokens --rd-* a la nueva paleta + Hanken Grotesk;
+   (2) rehace los componentes que eran de fondo oscuro a un estilo claro
+       y plano (hero, data cells, oración, PDF, tablas, CTAs, preguntas).
+   ===================================================================== */
+
+:root {
+  /* Paleta nueva (gris frío + azul pizarra). */
+  --rd-bg:          #F5F7F8;
+  --rd-bg-alt:      #FFFFFF;
+  --rd-surface:     #FFFFFF;
+  --rd-ink:         #1A1D21;
+  --rd-ink-soft:    #2D343B;
+  --rd-ink-muted:   #5C6670;
+  --rd-gold:        #2F7D32;
+  --rd-gold-light:  #2F7D32;
+  --rd-gold-faint:  #E0EFE1;
+  --rd-gold-ink:    #2F7D32;
+  --rd-rust:        #2F7D32;
+  --rd-border:      #E6E9EB;
+
+  /* Tipografía: todo Hanken Grotesk. */
+  --rd-font-display: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  --rd-font-body:    'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  --rd-font-label:   'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  --rd-font-ui:      'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  --rd-text-base:    1.0625rem; /* 17px */
+}
+
+/* rd-guia.css declara familias serif LITERALES por componente (Playfair, Lora,
+   Cormorant), no por token. Forzamos Hanken Grotesk en todo el contenido .rd
+   para unificar con el rediseño. (Las letras hebreas caen al fallback del sistema.) */
+.rd, .rd * { font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif !important; }
+
+/* Títulos: peso 600 + tracking ajustado (estética sans). */
+.rd .hero h1, .rd h2, .rd h3,
+.rd .pgt, .rd .ngt, .rd .cf h3, .rd .cta h3 { font-weight: 600; letter-spacing: -0.02em; }
+
+/* ── Hero: de fondo oscuro a claro ─────────────────────────────── */
+.rd .hero { background: #FFFFFF; color: var(--rd-ink); border-bottom: 1px solid var(--rd-border); }
+/* La marca de agua (::before) es un elemento posicionado; sin esto se pinta
+   ENCIMA del contenido estático. La mandamos al fondo y subimos el contenido. */
+.rd .hero > * { position: relative; z-index: 1; }
+.rd .hero::before { z-index: 0; color: #EBEDF0; }   /* marca de agua: gris muy sutil, al fondo */
+.rd .hero::after  { display: none; }             /* fuera la línea-gradiente dorada */
+.rd .hero h1 { color: var(--rd-ink); }
+.rd .hl  { color: var(--rd-gold-ink); }
+.rd .hn, .rd .hr, .rd .hby, .rd .htag, .rd .hsub { color: var(--rd-ink-muted); opacity: 1; }
+.rd .hr  { color: var(--rd-gold-ink); }
+.rd .hline { background: var(--rd-border); opacity: 1; }
+.rd .hero h1 em { color: var(--rd-gold-ink); }
+
+/* ── Cita destacada (pull quote) ───────────────────────────────── */
+.rd .pq { border-top: 1px solid var(--rd-border); border-bottom: 1px solid var(--rd-border); }
+.rd .pq p { font-weight: 300; font-style: italic; color: var(--rd-ink); }
+
+/* ── Caja de Escritura (.sb): blanca con filete pizarra ────────── */
+.rd .sb { background: #FFFFFF; border: 1px solid var(--rd-border); border-left: 3px solid var(--rd-gold-ink); border-radius: 4px; }
+.rd .vt { font-style: normal; color: var(--rd-ink-soft); }
+.rd .vn { color: var(--rd-gold-ink); }
+
+/* ── Grilla de datos (.dg/.dc): tarjetas claras ────────────────── */
+.rd .dc { background: #FFFFFF; color: var(--rd-ink); border: 1px solid var(--rd-border); }
+.rd .dn { color: var(--rd-gold-ink); }
+.rd .dl { color: var(--rd-ink-muted); opacity: 1; }
+
+/* ── Tabla de desarrollo (.sg): encabezado claro ───────────────── */
+.rd .sgh { background: #F0F3F5; color: var(--rd-ink); }
+
+/* ── Preguntas (.ql): tarjetas con chip numerado ───────────────── */
+.rd .ql { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.rd .qitem, .rd .qitem:last-child { border: 1px solid var(--rd-border); border-radius: 10px; padding: 18px 20px; gap: 16px; align-items: flex-start; }
+.rd .qc {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; min-width: 26px; padding: 0; border-radius: 50%;
+  background: var(--rd-gold-faint); color: var(--rd-gold-ink); font-size: 13px; font-weight: 600;
+}
+.rd .qb { font-style: normal; font-size: 1rem; line-height: 1.6; color: var(--rd-ink-soft); }
+
+/* ── Oración (.pb): italic con filete, sin caja oscura ─────────── */
+.rd .pb { background: transparent; color: var(--rd-ink); border-left: 3px solid var(--rd-border); border-radius: 0; padding: 6px 0 6px 28px; }
+.rd .pb::before { display: none; }
+.rd .pbl { color: var(--rd-gold-ink); opacity: 1; }
+.rd .pb p { color: var(--rd-ink-soft); opacity: 1; font-weight: 300; }
+
+/* ── Descarga de PDF (.pdfd): tarjeta clara + botón oscuro ─────── */
+.rd .pdfd { background: #FFFFFF; border: 1px solid var(--rd-border); border-radius: 16px; }
+.rd .pdfd p { color: var(--rd-ink-soft); opacity: 1; }
+.rd .pdfl { color: var(--rd-gold-ink); opacity: 1; }
+.rd .pdfbtn, .rd .ctabtn { background: var(--rd-ink); color: #FFFFFF; border-radius: 9px; text-transform: none; letter-spacing: 0.01em; font-weight: 500; }
+.rd .pdfbtn:hover, .rd .ctabtn:hover { background: #2D343B; }
+
+/* ── Cierre / CTA de la intro (.cf, .cta): tarjetas claras ─────── */
+.rd .cf, .rd .cta { background: #FFFFFF; border: 1px solid var(--rd-border); border-radius: var(--rd-radius-lg); }
+.rd .cf h3, .rd .cta h3 { color: var(--rd-ink); }
+.rd .cf p, .rd .cta p { color: var(--rd-ink-soft); opacity: 1; }
+.rd .cf .cfl, .rd .cf .sig, .rd .cta .cl { color: var(--rd-gold-ink); opacity: 1; }
+.rd .cf .hline { background: var(--rd-border); opacity: 1; }
+
+/* ── Video (.vw): sombra más fría ──────────────────────────────── */
+.rd .vw { box-shadow: 0 10px 30px -18px rgba(26, 29, 33, 0.28); }
+
+/* ── Prev/Next (.pg/.ng): hover sutil pizarra ──────────────────── */
+.rd .pg:hover, .rd .ng:hover { background: var(--rd-gold-faint); }

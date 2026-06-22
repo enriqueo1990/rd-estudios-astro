@@ -1,0 +1,51 @@
+---
+// Header sticky translúcido (rediseño). Nav consciente del contexto:
+// fuera del estudio muestra Estudios · Acerca; dentro suma Introducción y el
+// desplegable "Guías" con las 22 estrofas.
+import { STUDY_SLUG, guidesNav } from '../data/site';
+
+interface Props {
+  current?: string;
+  isHome?: boolean;
+}
+const { current = '', isHome = false } = Astro.props;
+
+const inStudy = current === STUDY_SLUG || current.startsWith(`${STUDY_SLUG}-`);
+const introSlug = `${STUDY_SLUG}-introduccion`;
+const isGuide = current.includes('guia');
+const isAcerca = current === 'acerca';
+const guiasActive = isGuide || current === STUDY_SLUG;
+---
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href="/">Ricardo Daglio</a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="/" class={isHome ? 'is-active' : undefined} aria-current={isHome ? 'page' : undefined}>Estudios</a>
+      {inStudy && (
+        <>
+          <a href={`/${introSlug}/`} class={current === introSlug ? 'is-active' : undefined} aria-current={current === introSlug ? 'page' : undefined}>Introducción</a>
+          <details class="nav-guias__d">
+            <summary class={`nav-guias__summary${guiasActive ? ' is-active' : ''}`}>
+              Guías <span class="nav-guias__chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="nav-guias__panel">
+              <ul class="nav-guias__list" aria-label="Las 22 guías del Salmo 119">
+                {guidesNav.map((g) => (
+                  <li>
+                    <a class={`nav-guias__item${current === g.slug ? ' is-active' : ''}`} href={`/${g.slug}/`} aria-current={current === g.slug ? 'page' : undefined}>
+                      <span class="nav-guias__he" lang="he">{g.he}</span>
+                      <span class="nav-guias__name">{g.name}</span>
+                      <span class="nav-guias__v">{g.v}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a class="nav-guias__all" href={`/${STUDY_SLUG}/`}>Ver el índice completo →</a>
+            </div>
+          </details>
+        </>
+      )}
+      <a href="/acerca/" class={isAcerca ? 'is-active' : undefined} aria-current={isAcerca ? 'page' : undefined}>Acerca</a>
+    </nav>
+  </div>
+</header>

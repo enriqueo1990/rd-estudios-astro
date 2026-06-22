@@ -1,6 +1,6 @@
 /**
- * Datos del sitio portados del tema WordPress (functions.php · inc/studies.php).
- * Fuente única para la navegación y la Biblioteca de estudios.
+ * Datos del sitio: navegación, las 22 guías y la Biblioteca de estudios.
+ * Fuente única para el header, la home (con filtros) y la landing del Salmo.
  */
 
 export const SITE_NAME = 'Ricardo Daglio · Estudios Bíblicos';
@@ -8,15 +8,19 @@ export const SITE_DESC =
   'Serie de estudios del Salmo 119 — guías interactivas, preguntas de reflexión y sermones.';
 export const LOCALE = 'es_AR';
 
-// Tipografías (idénticas al tema).
+// Tipografía del rediseño (chrome del sitio: header, home, landing).
+export const HANKEN_HREF =
+  'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap';
+
+// Tipografías del contenido editorial de las guías (.rd) — todavía en uso.
 export const FONTS_HREF =
   'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@400;500;600&display=swap';
 
-// Favicon: monograma dorado sobre tinta, como SVG embebido (sin imagen externa).
+// Favicon: monograma azul pizarra sobre tinta, como SVG embebido (sin imagen externa).
 const FAVICON_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
-  '<rect width="64" height="64" rx="12" fill="#1c1810"/>' +
-  '<text x="32" y="45" font-family="Georgia,serif" font-size="32" font-weight="700" fill="#d4aa5a" text-anchor="middle">RD</text></svg>';
+  '<rect width="64" height="64" rx="12" fill="#1A1D21"/>' +
+  '<text x="32" y="45" font-family="Hanken Grotesk,system-ui,sans-serif" font-size="30" font-weight="700" fill="#5FAE63" text-anchor="middle">RD</text></svg>';
 export const FAVICON = 'data:image/svg+xml,' + encodeURIComponent(FAVICON_SVG);
 
 // Slug del estudio (para detectar "estoy dentro del estudio" en la navegación).
@@ -29,7 +33,7 @@ export interface GuideNav {
   slug: string;
 }
 
-// Las 22 guías: letra hebrea · nombre · versículos · slug (de rd_guides_nav()).
+// Las 22 guías: letra hebrea · nombre · versículos · slug.
 export const guidesNav: GuideNav[] = [
   { he: 'א', name: 'Alef',   v: '1–8',     slug: 'salmo-119-guia-01' },
   { he: 'ב', name: 'Bet',    v: '9–16',    slug: 'salmo-119-guia-02' },
@@ -55,43 +59,67 @@ export const guidesNav: GuideNav[] = [
   { he: 'ת', name: 'Tav',    v: '169–176', slug: 'salmo-119-guia-22' },
 ];
 
-export const testaments: Record<string, string> = {
-  at: 'Antiguo Testamento',
-  nt: 'Nuevo Testamento',
-};
+// Título temático de cada guía (para la grilla de la landing del Salmo).
+export const guideTitles: string[] = [
+  'La búsqueda de la verdadera felicidad',
+  'Guardando la Palabra en el corazón',
+  'Abre mis ojos para ver las maravillas de tu ley',
+  'Abatida hasta el polvo está mi alma',
+  'Enséñame, oh Jehová, el camino de tus estatutos',
+  'Venga a mí tu misericordia',
+  'Acuérdate de la Palabra dada a tu siervo',
+  'Mi porción es Jehová',
+  'Bien has hecho con tu siervo',
+  'Tus manos me hicieron y me formaron',
+  'Desfallece mi alma por tu salvación',
+  'Para siempre, oh Jehová, permanece tu Palabra en los cielos',
+  '¡Oh, cuánto amo yo tu ley!',
+  'Lámpara es a mis pies tu Palabra',
+  'La Palabra de Dios nos ayuda contra los impíos',
+  'Características fundamentales de un siervo de Dios',
+  'Batallando contra la mediocridad',
+  'Teología para peregrinos',
+  'Oración y Biblia: una conexión inseparable',
+  'Nuestro Abogado en los cielos',
+  'El tesoro más amado del mundo',
+  'La oración de una oveja extraviada y rescatada',
+];
 
 export interface Study {
-  slug: string;
+  id: string;
+  slug: string; // '' si todavía no está disponible
   book: string;
-  tag: string;
-  testament: 'at' | 'nt';
-  title: string;
+  category: string;     // etiqueta visible
+  categoryKey: string;  // clave para el filtro
+  testamentKey: 'at' | 'nt';
+  tag: string;          // 'AT' | 'NT'
+  subtitle: string;
   meta: string;
-  cover: string; // color de respaldo cuando no hay imagen
-  status: 'disponible' | 'proximamente';
-  coverImg?: string; // ruta opcional en /public para portada con imagen
+  available: boolean;
 }
 
-// Biblioteca de estudios (de rd_studies()).
+// Biblioteca de estudios.
 export const studies: Study[] = [
-  {
-    slug: 'salmo-119',
-    book: 'Salmo 119',
-    tag: 'Salmos',
-    testament: 'at',
-    title: 'El Salmo de la Palabra',
-    meta: '22 guías · 176 versículos',
-    cover: '#1f4f49',
-    status: 'disponible',
-  },
-  {
-    slug: '',
-    book: 'Josué',
-    tag: 'Históricos',
-    testament: 'at',
-    title: 'La conquista de la promesa',
-    meta: 'Próximamente',
-    cover: '#a8593b',
-    status: 'proximamente',
-  },
+  { id: 'salmo119',   slug: 'salmo-119', book: 'Salmo 119',  category: 'Salmos',       categoryKey: 'salmos',       testamentKey: 'at', tag: 'AT', subtitle: 'El Salmo de la Palabra',     meta: '22 guías · 176 versículos', available: true },
+  { id: 'josue',      slug: '',          book: 'Josué',      category: 'Históricos',   categoryKey: 'historicos',   testamentKey: 'at', tag: 'AT', subtitle: 'La conquista de la promesa', meta: '', available: false },
+  { id: 'genesis',    slug: '',          book: 'Génesis',    category: 'Pentateuco',   categoryKey: 'pentateuco',   testamentKey: 'at', tag: 'AT', subtitle: 'Los orígenes de todo',       meta: '', available: false },
+  { id: 'proverbios', slug: '',          book: 'Proverbios', category: 'Sapienciales', categoryKey: 'sapienciales', testamentKey: 'at', tag: 'AT', subtitle: 'El principio de la sabiduría', meta: '', available: false },
+  { id: 'juan',       slug: '',          book: 'Juan',       category: 'Evangelios',   categoryKey: 'evangelios',   testamentKey: 'nt', tag: 'NT', subtitle: 'Para que creáis',            meta: '', available: false },
+  { id: 'romanos',    slug: '',          book: 'Romanos',    category: 'Cartas',       categoryKey: 'cartas',       testamentKey: 'nt', tag: 'NT', subtitle: 'El evangelio de Dios',        meta: '', available: false },
+];
+
+// Opciones de filtro (la cuenta se calcula en la página sobre `studies`).
+export const testamentOptions = [
+  { key: 'all', label: 'Todos' },
+  { key: 'at',  label: 'Antiguo Testamento' },
+  { key: 'nt',  label: 'Nuevo Testamento' },
+];
+export const categoryOptions = [
+  { key: 'all',          label: 'Todas' },
+  { key: 'salmos',       label: 'Salmos' },
+  { key: 'pentateuco',   label: 'Pentateuco' },
+  { key: 'historicos',   label: 'Históricos' },
+  { key: 'sapienciales', label: 'Sapienciales' },
+  { key: 'evangelios',   label: 'Evangelios' },
+  { key: 'cartas',       label: 'Cartas' },
 ];
